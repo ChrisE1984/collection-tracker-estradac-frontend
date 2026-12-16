@@ -2,6 +2,7 @@
 import { getComics } from "@/dataservices/dataservices";
 import { Comics } from "@/lib/types";
 import { useEffect, useState } from "react";
+import { ComicsCard } from "@/components/ComicsCard";
 
 
 export default function Home() {
@@ -26,14 +27,19 @@ useEffect(() => {
   return (
     <main className="mx-auto max-w-2xl p-8">
       {message !== "" && <p>{message}</p>}
-      <ul>
-        {comics.map((comic) =>
-        <li key={comic.id} className="flex justify-between border-t border-gray-200 py-4">
-          <strong>{comic.character}</strong>
-          <span>{comic.title}, issue #{comic.issue}. Graded: {String(comic.isGraded)}.</span>
-        </li>
-        )}
-      </ul>
+      {comics.map((comic) => (
+        <ComicsCard
+          key={comic.id}
+          id={comic.id}
+          character={comic.character}
+          title={comic.title}
+          issue={comic.issue}
+          isGraded={comic.isGraded}
+          onDeleted={(id) =>
+            setComics((current) => current.filter((item) => item.id !== id))
+          }
+        />
+      ))}
     </main>
   );
 }

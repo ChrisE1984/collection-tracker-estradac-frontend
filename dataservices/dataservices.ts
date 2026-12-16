@@ -27,3 +27,28 @@ export const addComics = async (newComic: newComic): Promise<Comics> => {
     const data: Comics = await response.json();
     return data;
 }
+
+export const updateComics = async (id: number, updatedComic: newComic): Promise<void> => {
+    const response = await fetch(`${baseURL}/update/${id}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(updatedComic),
+    });
+
+    if (!response.ok) {
+        const details = await response.text();
+        throw new Error(
+            `Failed to update comic (${response.status})${details ? `: ${details}` : ""}`
+        );
+    }
+}
+
+export const deleteComics = async (id: number): Promise<void> => {
+    const response = await fetch(`${baseURL}/delete/${id}`, {
+        method: "DELETE",
+    });
+
+    if (!response.ok) {
+        throw new Error("Failed to delete comic");
+    }
+}

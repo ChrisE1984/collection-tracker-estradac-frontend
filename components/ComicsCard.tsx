@@ -11,6 +11,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { deleteComics, updateComics } from "@/dataservices/dataservices";
 import { useState } from "react";
+import { useRouter } from 'next/navigation';
 
 type ComicsCardProps = {
     id: number;
@@ -68,17 +69,17 @@ export function ComicsCard({
   };
 
   return (
-    <Card>
+    <Card className="p-3 m-4 bg-linear-to-r  from-orange-500 to-teal-500 rounded-sm border-zinc-900 border-2">
       <CardHeader>
         <CardTitle>{character}</CardTitle>
-        <CardDescription>{title}</CardDescription>
+        <CardDescription className="text-zinc-900">{title}</CardDescription>
       </CardHeader>
       <CardContent>
         <p>Issue #{issue}</p>
         <p>{graded ? "Graded" : "Ungraded"}</p>
       </CardContent>
-      <CardFooter className="gap-2">
-        <Button
+      <CardFooter className="gap-2 bg-linear-to-r  from-orange-500 to-teal-500">
+        <Button className="inline-flex h-[44px] w-[125px] shrink-0 items-center justify-center rounded-lg"
           variant="outline"
           type="button"
           disabled={isUpdating || isDeleting}
@@ -91,7 +92,7 @@ export function ComicsCard({
             {actionError}
           </p>
         )}
-        <Button
+        <Button className="inline-flex h-[44px] w-[125px] shrink-0 items-center justify-center rounded-lg"
           variant="destructive"
           type="button"
           disabled={isUpdating || isDeleting}

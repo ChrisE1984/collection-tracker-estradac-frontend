@@ -62,7 +62,7 @@ export function ComicsCard({
   };
 
   return (
-    <Card className="p-3 m-4 bg-white rounded-sm shadow-2xl border-none ">
+    <Card className="p-3 m-4 bg-white rounded-sm shadow-2xl border-none">
       <CardHeader>
         <CardTitle>{character}</CardTitle>
         <CardDescription className="text-zinc-900">{title}</CardDescription>
@@ -71,28 +71,32 @@ export function ComicsCard({
         <p>Issue #{issue}</p>
         <p>{graded ? "Graded" : "Ungraded"}</p>
       </CardContent>
-      <CardFooter className="gap-2 bg-white">
-        <Button className="inline-flex h-[44px] w-[125px] shrink-0 items-center justify-center rounded-lg"
-          variant="outline"
-          type="button"
-          disabled={isUpdating || isDeleting}
-          onClick={toggleGraded}
-        >
-          {graded ? "Mark Ungraded" : "Mark Graded"}
-        </Button>
-        {actionError && (
-          <p role="alert" className="text-sm text-destructive">
-            {actionError}
-          </p>
-        )}
-        <Button className="inline-flex h-[44px] w-[125px] shrink-0 items-center justify-center rounded-lg"
-          variant="destructive"
-          type="button"
-          disabled={isUpdating || isDeleting}
-          onClick={handleDelete}
-        >
-          Delete
-        </Button>
+      <CardFooter className="bg-white">
+        <div className="grid w-full grid-cols-2 gap-2">
+          {actionError && (
+            <p role="alert" className="col-span-2 wrap-break-word text-sm text-destructive">
+              {actionError}
+            </p>
+          )}
+          <Button
+            className="h-[44px] w-full min-w-0 px-1 text-xs whitespace-normal"
+            variant="outline"
+            type="button"
+            disabled={isUpdating || isDeleting}
+            onClick={toggleGraded}
+          >
+            {graded ? "Mark Ungraded" : "Mark Graded"}
+          </Button>
+          <Button
+            className="h-[44px] w-full min-w-0 px-1 text-xs whitespace-normal"
+            variant="destructive"
+            type="button"
+            disabled={isUpdating || isDeleting}
+            onClick={handleDelete}
+          >
+            Delete
+          </Button>
+        </div>
       </CardFooter>
     </Card>
   );

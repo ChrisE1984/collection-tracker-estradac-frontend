@@ -17,15 +17,17 @@ const loadComics = async ():Promise<void> =>{
   } catch {
     console.error("Couldn't load comics, check the console.")
     setMessage("Couldn't load comics. Check the console.")
+  } finally {
+    loadComics();
   }
 }
 
 useEffect(() => {
   loadComics();
-}, [])
+},[] )
 
   return (
-    <main className="mx-auto max-w-2xl p-8">
+    <main className="p-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
       {message !== "" && <p>{message}</p>}
       {comics.map((comic) => (
         <ComicsCard

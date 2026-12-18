@@ -2,33 +2,18 @@
 
 import * as React from "react"
 import { Button } from "@/components/ui/button"
-import {
-  Field,
-  FieldDescription,
-  FieldError,
-  FieldGroup,
-  FieldLabel,
-  FieldLegend,
-  FieldSeparator,
-  FieldSet,
-} from "@/components/ui/field"
+import {Field, FieldDescription, FieldError, FieldGroup, FieldLabel, FieldLegend, FieldSeparator, FieldSet,} from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { addComics } from "@/dataservices/dataservices"
 import type { newComic } from "@/lib/types"
+import { useRouter } from 'next/navigation';
 
 export function AddComicForm() {
+  const router = useRouter()
   const [isSaving, setIsSaving] = React.useState(false)
   const formRef = React.useRef<HTMLFormElement>(null)
 
-  React.useEffect(() => {
-    const resetForm = () => formRef.current?.reset()
-
-    resetForm()
-    window.addEventListener("pageshow", resetForm)
-
-    return () => window.removeEventListener("pageshow", resetForm)
-  }, [])
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -46,15 +31,16 @@ export function AddComicForm() {
     try {
       await addComics(comic)
       form.reset()
-    } finally {
+      router.push("/")
+    } catch (error) {
       setIsSaving(false)
+      throw error
     }
   }
 
   return (
     <form ref={formRef} onSubmit={onSubmit} className="space-y-6">
       <FieldSet>
-        <FieldLegend></FieldLegend>
         <FieldDescription>Add a comic to your collection.</FieldDescription>
         <FieldGroup>
           <Field>

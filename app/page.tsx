@@ -14,7 +14,7 @@ const loadComics = async ():Promise<void> =>{
     const data = await getComics();
     setComics(data);
     setMessage(data.length === 0 ? "No comics found." : "")
-  } catch (error) {
+  } catch {
     console.error("Couldn't load comics, check the console.")
     setMessage("Couldn't load comics. Check the console.")
   }

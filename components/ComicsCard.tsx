@@ -1,17 +1,10 @@
  "use client";
 
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardFooter, CardHeader,CardTitle} from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { deleteComics, updateComics } from "@/dataservices/dataservices";
 import { useState } from "react";
-import { useRouter } from 'next/navigation';
+
 
 type ComicsCardProps = {
     id: number;
@@ -69,7 +62,7 @@ export function ComicsCard({
   };
 
   return (
-    <Card className="p-3 m-4 bg-linear-to-r  from-orange-500 to-teal-500 rounded-sm border-zinc-900 border-2">
+    <Card className="p-3 m-4 bg-white rounded-sm shadow-2xl border-none ">
       <CardHeader>
         <CardTitle>{character}</CardTitle>
         <CardDescription className="text-zinc-900">{title}</CardDescription>
@@ -78,7 +71,7 @@ export function ComicsCard({
         <p>Issue #{issue}</p>
         <p>{graded ? "Graded" : "Ungraded"}</p>
       </CardContent>
-      <CardFooter className="gap-2 bg-linear-to-r  from-orange-500 to-teal-500">
+      <CardFooter className="gap-2 bg-white">
         <Button className="inline-flex h-[44px] w-[125px] shrink-0 items-center justify-center rounded-lg"
           variant="outline"
           type="button"

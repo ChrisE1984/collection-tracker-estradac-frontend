@@ -1,11 +1,10 @@
 "use client"
-import { Badge } from "./ui/badge"
-import { useBox } from "@/context/BoxContext"
+import { useComics } from "@/context/BoxContext"
 import NavLink from "./NavLink"
 
 
 const SiteNav = () => {
-    const {items} = useBox();
+    const {items} = useComics();
 
   return (
    <nav className="flex items-center gap-4 border-b border-zinc-200 px-8 py-4">

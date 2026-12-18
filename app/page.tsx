@@ -17,9 +17,8 @@ const loadComics = async ():Promise<void> =>{
   } catch {
     console.error("Couldn't load comics, check the console.")
     setMessage("Couldn't load comics. Check the console.")
-  } finally {
-    loadComics();
   }
+  
 }
 
 useEffect(() => {
